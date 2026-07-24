@@ -28,3 +28,30 @@ public class Client {
         socket.close();
     }
 }
+
+
+
+
+// Client does this:
+
+//out.println("message-1");
+//1. PrintWriter takes "message-1"
+//        2. Adds \n → "message-1\n"
+//        3. Converts to bytes
+//4. Copies bytes into kernel SEND BUFFER
+//5. Kernel picks it up, wraps in TCP packet, sends over network
+//6. Server's kernel receives packet, puts bytes in RECEIVE BUFFER
+
+// Server does this:
+//String line = in.readLine();
+//7. BufferedReader asks InputStreamReader for chars
+//8. InputStreamReader pulls bytes from kernel RECEIVE BUFFER
+//9. Converts bytes to chars
+//10. BufferedReader collects chars... "m","e","s","s","a","g","e","-","1","\n"
+//        11. Sees \n → returns "message-1" (strips the \n)
+
+
+// Server responds:
+//        out.println(line.toUpperCase());
+//
+//        12. Same process in reverse direction → client gets "MESSAGE-1"
